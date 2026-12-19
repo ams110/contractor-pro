@@ -2,6 +2,7 @@ import React from 'react'
 import { Lock, Sparkles, ArrowLeft } from 'lucide-react'
 import { C, GRAD } from '../constants/index.js'
 import { navigate } from '../Router.jsx'
+import { BILLING_ACTIVE } from '../lib/billing.js'
 
 // ════════════════════════════════════════════════════════════════════════
 //  بطاقة ترقية مدمجة لبوّابة العامل — تظهر بدل أدوات المشاركة/QR عندما
@@ -10,6 +11,7 @@ import { navigate } from '../Router.jsx'
 // ════════════════════════════════════════════════════════════════════════
 export default function PortalUpsell({ lang = 'ar', style }) {
   const L = (ar, he, en) => (lang === 'en' ? en : lang === 'he' ? he : ar)
+  if (!BILLING_ACTIVE) return null // الدفع داخل التطبيق مطفأ → لا بطاقة ترقية
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%', minWidth: 0, ...style }}>
       <div style={{ width: 44, height: 44, borderRadius: 13, background: `${C.secondary}1c`, border: `1px solid ${C.secondary}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

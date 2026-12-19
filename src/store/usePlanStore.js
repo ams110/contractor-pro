@@ -44,7 +44,9 @@ export function useHasFeature(requiredPlan) {
 // ─── حدّ عدد العمّال حسب الخطة ────────────────────────────────────────────────
 // تجربة مجانية → عامل واحد · معلّم → صفر (باقة فردية بلا ميزات عمال) ·
 // Starter → 10 · Pro/Business → غير محدود. دالة نقيّة قابلة للاختبار.
-export function workerLimitFor({ plan, trialActive }) {
+export function workerLimitFor({ plan, trialActive, paddleEnabled }) {
+  // الدفع غير مُفعّل → لا حدّ للعمّال (ما في زر ترقية يفكّ الحد)
+  if (paddleEnabled === false) return Infinity
   if (plan === 'pro' || plan === 'business') return Infinity
   if (plan === 'starter') return 10
   if (plan === 'maalem') return 0 // باقة المعلّم الفردي: العمال خارج الباقة بالتعريف

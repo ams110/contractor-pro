@@ -83,4 +83,17 @@ describe('workerLimitFor', () => {
   it('خطة Business → غير محدود', () => {
     expect(workerLimitFor({ plan: 'business', trialActive: false })).toBe(Infinity)
   })
+
+  it('الدفع غير مُفعّل → لا حدّ للعمّال (ما في زر ترقية)', () => {
+    expect(workerLimitFor({ plan: 'free', trialActive: true, paddleEnabled: false })).toBe(Infinity)
+    expect(workerLimitFor({ plan: 'starter', trialActive: false, paddleEnabled: false })).toBe(Infinity)
+  })
+
+  it('الدفع غير مُفعّل → حتى معلّم بلا حدّ (وضع solo يتبع الدفع كذلك)', () => {
+    expect(workerLimitFor({ plan: 'maalem', trialActive: false, paddleEnabled: false })).toBe(Infinity)
+  })
+
+  it('الدفع مُفعّل → الحدود كما هي', () => {
+    expect(workerLimitFor({ plan: 'free', trialActive: true, paddleEnabled: true })).toBe(1)
+  })
 })

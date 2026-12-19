@@ -35,6 +35,7 @@ function PanelSkeleton() {
 import { PremiumCard, IconChip as KitIconChip, useCountUp, Money } from '../../ui/Premium.jsx'
 import { tEnum } from '../../lib/labels.js'
 import ReferralCard from '../../components/ReferralCard.jsx'
+import { BILLING_ACTIVE } from '../../lib/billing.js'
 
 // ─── قسم «تحليلات» قابل للطي — الرسمات الذكية تحت الطلب بدل ما تحتلّ نص الشاشة ─────
 // (طلب المحاكاة: «الأرقام قدّام والرسمات ورا») — مسكّر افتراضياً، وحالته محفوظة.
@@ -526,7 +527,7 @@ export default function DashboardScreen({
             style={{ width: 34, height: 34, borderRadius: 11, background: `${C.warning}14`, border: `1px solid ${C.warning}36`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
             {theme === 'site' ? <Moon size={16} color={C.warning} /> : <Sun size={16} color={C.warning} />}
           </button>
-          {permissions?.isOwner && <PlanBadge lang={language} />}
+          {BILLING_ACTIVE && permissions?.isOwner && <PlanBadge lang={language} />}
         </div>
       </motion.div>
 
