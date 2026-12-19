@@ -30,6 +30,7 @@ import { currentWorkerPortalUrl } from '../../lib/workerApp.js'
 import { useSubscription } from '../../hooks/useSubscription.js'
 import { usePlanStore, useHasFeature } from '../../store/usePlanStore.js'
 import { openCustomerPortal } from '../../lib/paddle.js'
+import { BILLING_ACTIVE } from '../../lib/billing.js'
 import PortalUpsell from '../../components/PortalUpsell.jsx'
 import ReferralCard from '../../components/ReferralCard.jsx'
 import { tl } from '../../lib/labels.js'
@@ -1035,7 +1036,7 @@ export default function SettingsScreen({
       )}
 
       {/* ── Subscription ── */}
-      {permissions?.isOwner && (() => {
+      {BILLING_ACTIVE && permissions?.isOwner && (() => {
         const pm = PLAN_META_UI[plan] || PLAN_META_UI.free
         // اسم الخطة المعروض — «مجانية» فقط تُترجم (الباقي أسماء تجارية ثابتة)
         const planLabel = pm.label === 'مجانية' ? tl(language, 'مجانية', 'חינם', 'Free') : pm.label

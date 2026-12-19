@@ -6,6 +6,7 @@ import { useHasFeature } from '../store/usePlanStore.js'
 import { useAppStore } from '../store/useAppStore.js'
 import { tl } from '../lib/labels.js'
 import { navigate } from '../Router.jsx'
+import { BILLING_ACTIVE } from '../lib/billing.js'
 
 const PLAN_LABEL = { maalem: 'معلّم', starter: 'Starter', pro: 'Pro', business: 'Business' }
 
@@ -20,7 +21,8 @@ const PLAN_LABEL = { maalem: 'معلّم', starter: 'Starter', pro: 'Pro', busin
 export default function FeatureGate({ requiredPlan = 'pro', title, description, children }) {
   const allowed = useHasFeature(requiredPlan)
   const language = useAppStore(s => s.language)
-  if (allowed) return children
+  // الدفع داخل التطبيق مطفأ → لا بطاقة ترقية، الميزة مفتوحة
+  if (allowed || !BILLING_ACTIVE) return children
 
   const planName = PLAN_LABEL[requiredPlan] || 'Pro'
 

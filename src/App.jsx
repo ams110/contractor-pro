@@ -48,6 +48,7 @@ import { useAppConfig }        from './hooks/useAppConfig.js'
 import { idleTimeoutMs, lockOnBackgroundEnabled, LOCK_ON_BG_KEY } from './lib/sessionLock.js'
 import { flush as flushOfflineQueue, queueCount as offlineQueueCount } from './lib/offlineQueue.js'
 import { globalCSS }            from './globalCSS.js'
+import { BILLING_ACTIVE }       from './lib/billing.js'
 
 // ── New screens ───────────────────────────────────────────────────────────────
 const LoginScreen    = lazy(() => import('./screens/auth/LoginScreen.jsx'))
@@ -371,7 +372,7 @@ function OwnerApp() {
 
   // باقة «معلّم» الفردية بلا ميزات عمال ← وضع solo قسري (بعد انتهاء التجربة).
   // مفتاح soloMode بالإعدادات يظل مستقلاً لباقي الخطط.
-  const effectiveSolo = soloMode || (!!import.meta.env.VITE_PADDLE_CLIENT_TOKEN && !isTrialActive() && org?.plan === 'maalem')
+  const effectiveSolo = soloMode || (BILLING_ACTIVE && !isTrialActive() && org?.plan === 'maalem')
 
   // ربط هوية المستخدم بتقارير الأخطاء (Sentry) + تحليلات القمع (GA4 user_id +
   // TikTok identify) — يغطّي كل الجلسات المصادَقة لقياس أدقّ عبر الأجهزة.
@@ -385,7 +386,8 @@ function OwnerApp() {
     setPlanInfo({
       plan:          org?.plan ?? 'free',
       trialActive:   isTrialActive(),
-      paddleEnabled: !!import.meta.env.VITE_PADDLE_CLIENT_TOKEN,
+      // الدفع داخل التطبيق مطفأ حالياً (lib/billing.js) → كل الميزات مفتوحة
+      paddleEnabled: BILLING_ACTIVE,
     })
   }, [org, org?.plan, org?.trial_ends_at])
 
@@ -651,7 +653,7 @@ function OwnerApp() {
       <ConnectionStatus />
 
       {/* ─── Trial banner ─── */}
-      {org && isTrialActive() && !effectiveOwnerId && (
+      {BILLING_ACTIVE && org && isTrialActive() && !effectiveOwnerId && (
         <div style={{ position: 'sticky', top: 0, zIndex: 199, background: 'linear-gradient(135deg, rgba(245,158,11,0.14), rgba(239,68,68,0.09))', backdropFilter: 'blur(12px)', padding: '8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, borderBottom: '1px solid rgba(245,158,11,0.2)', direction: 'rtl' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Gift size={15} color={isSite ? C.gold : '#FBBF24'} strokeWidth={2} />

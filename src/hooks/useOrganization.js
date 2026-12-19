@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../lib/supabase.js'
 import { PLAN_ORDER } from '../store/usePlanStore.js'
+import { BILLING_ACTIVE } from '../lib/billing.js'
 
 /**
  * Fetches the current user's organization and exposes plan/trial helpers.
@@ -71,7 +72,8 @@ export function useOrganization(userId) {
    *   - Still within trial
    */
   function isPlanActive() {
-    if (!import.meta.env.VITE_PADDLE_CLIENT_TOKEN) return true
+    // الدفع داخل التطبيق مطفأ (lib/billing.js) → لا شاشة «انتهت التجربة»
+    if (!BILLING_ACTIVE) return true
     if (!org) return false
     if (org.plan !== 'free') return true
     return isTrialActive()
